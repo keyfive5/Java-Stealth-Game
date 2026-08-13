@@ -1,0 +1,12 @@
+{
+  "name": "zee-shadow-protocol",
+  "version": "1.0.0",
+  "description": "Top-down stealth game - a ground-up browser remake of a 2019 Greenfoot project.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node tools/simtest.mjs",
+    "start": "python -m http.server 5533"
+  },
+  "license": "MIT"
+}

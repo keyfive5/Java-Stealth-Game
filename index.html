@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>ZEE // Shadow Protocol</title>
+<meta name="description" content="A top-down stealth game. Read the light cones, close the distance, leave nothing behind. A ground-up remake of a 2019 Greenfoot project.">
+<meta name="theme-color" content="#05070b">
+<meta property="og:title" content="ZEE // Shadow Protocol">
+<meta property="og:description" content="Top-down stealth. Read the cones. Close the distance.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2305070b'/><path d='M9 9h14l-9 14h9' stroke='%2354e6c8' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+  <div id="stage">
+    <canvas id="game" width="1280" height="800" aria-label="Game view"></canvas>
+
+    <!-- ===================== HUD ===================== -->
+    <div id="hud" class="layer" hidden>
+      <div class="hud-top">
+        <div class="hud-slab">
+          <span class="hud-label">Sector</span>
+          <span id="hud-level" class="hud-value">00 / APPROACH</span>
+        </div>
+        <div class="hud-slab" id="hud-state-slab">
+          <span class="hud-label">Status</span>
+          <span id="hud-state" class="hud-value state-clear">UNDETECTED</span>
+        </div>
+        <div class="hud-slab">
+          <span class="hud-label">Time</span>
+          <span id="hud-time" class="hud-value">0:00.0</span>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="hud-chip" id="chip-intel"><i class="ico ico-intel"></i><span id="hud-intel">0/0</span></div>
+        <div class="hud-chip" id="chip-card"><i class="ico ico-card"></i><span id="hud-card">LOCKED</span></div>
+        <div class="hud-chip" id="chip-down"><i class="ico ico-down"></i><span id="hud-down">0</span></div>
+        <div class="hud-chip ghost" id="chip-hint"><span id="hud-hint">SHIFT sneak &middot; E takedown</span></div>
+      </div>
+
+      <div id="detect-ring" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="dr-bg" cx="24" cy="24" r="19"></circle>
+          <circle class="dr-fg" cx="24" cy="24" r="19"></circle>
+        </svg>
+        <span id="detect-label">!</span>
+      </div>
+
+      <div id="toast" class="toast" hidden></div>
+    </div>
+
+    <!-- ===================== TOUCH ===================== -->
+    <div id="touch" class="layer" hidden>
+      <div id="stick" class="stick"><div class="stick-nub"></div></div>
+      <div class="touch-buttons">
+        <button id="btn-sneak" class="tbtn" aria-label="Sneak">SNEAK</button>
+        <button id="btn-stab" class="tbtn primary" aria-label="Takedown">TAKE<br>DOWN</button>
+      </div>
+      <button id="btn-pause" class="tbtn tiny" aria-label="Pause">II</button>
+    </div>
+
+    <!-- ===================== SCREENS ===================== -->
+    <div id="screens" class="layer"></div>
+  </div>
+</div>
+
+<noscript>
+  <div class="noscript">This game needs JavaScript enabled.</div>
+</noscript>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

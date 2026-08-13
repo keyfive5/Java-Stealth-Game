@@ -1,0 +1,15 @@
+# Dev-only capture output from tools/shotserver.mjs
+tools/shots/
+
+# Local tooling config
+.claude/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Java build artefacts, in case anyone compiles original/ in place
+*.class
+node_modules/

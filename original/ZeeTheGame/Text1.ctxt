@@ -1,0 +1,7 @@
+#BlueJ class context
+comment0.target=Text1
+comment1.params=text
+comment1.target=Text1(java.lang.String)
+comment2.params=text
+comment2.target=void\ setText1(java.lang.String)
+numComments=3
