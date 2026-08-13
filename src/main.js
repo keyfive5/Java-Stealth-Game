@@ -291,7 +291,7 @@ function drainEvents() {
       case 'bossDown': showToast('Yousif Ameer is down', false, 3); break;
       case 'swing': audio.swing(); break;
       case 'spotted':
-        if (!everSpotted) { everSpotted = true; }
+        everSpotted = true;      // costs you the stealth points on rank
         audio.alert();
         break;
       case 'suspicious': audio.suspicious(); break;
