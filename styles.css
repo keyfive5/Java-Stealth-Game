@@ -131,6 +131,8 @@ html, body {
   width: clamp(48px, 6vw, 74px); aspect-ratio: 1;
   display: grid; place-items: center;
 }
+/* `display` beats the UA's [hidden] rule, so opt back out explicitly. */
+#detect-ring[hidden] { display: none; }
 #detect-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
 .dr-bg { fill: rgba(5,7,11,.72); stroke: rgba(255,255,255,.14); stroke-width: 3; }
 .dr-fg {
@@ -307,7 +309,9 @@ kbd {
 .card .c-no { font-size: 9px; letter-spacing: .24em; color: var(--ink-dim); }
 .card .c-name { font-size: 13px; letter-spacing: .06em; font-weight: 600; }
 .card .c-meta { font-size: 10px; color: var(--ink-dim); letter-spacing: .05em; display: flex; gap: 8px; }
-.rank {
+/* Scoped to the card - `.rank` is also used for the big results badge, which
+   must stay centred in its flex column. */
+.c-meta .rank {
   margin-left: auto; font-weight: 700; font-size: 13px; letter-spacing: 0;
 }
 .rank.S { color: var(--accent); }

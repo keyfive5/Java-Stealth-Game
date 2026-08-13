@@ -150,6 +150,8 @@ function startLevel(i) {
   holdTimer = 0;
   el.level.textContent = LEVELS[i].codename;
   el.hint.textContent = isTouchDevice ? 'Left stick to move' : 'SHIFT sneak · E takedown';
+  // The Enter/Space that dismissed the briefing must not also swing the knife.
+  input.pressed.clear();
   setScene('play');
   showToast(LEVELS[i].brief[0], false, 3.4);
   audio.unlock();
@@ -344,7 +346,8 @@ function frame(now) {
   } else if (scene === 'pause' || scene === 'failed' || scene === 'cleared') {
     if (scene === 'failed' && input.hit('restart')) { startLevel(levelIndex); input.endFrame(); return; }
     if (scene === 'pause' && input.hit('pause')) { setScene('play'); input.endFrame(); return; }
-    if (world) world.update(0, input);    // keeps particles from snapping
+    // Cosmetics only - the sim must not read input while a menu owns the keys.
+    if (world) world.tickVisuals(dt);
   }
 
   if (world && scene !== 'title' && scene !== 'select' && scene !== 'settings' &&

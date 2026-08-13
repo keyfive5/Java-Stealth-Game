@@ -6,7 +6,7 @@
 
 import { ART } from './art.js';
 import { TAU, clamp, visibilityPolygon } from './math.js';
-import { GuardState, CONE_FOV, PLAYER_R } from './world.js';
+import { GuardState, CONE_FOV } from './world.js';
 import { WORLD_W, WORLD_H } from './levels.js';
 
 const PLAYER_LIGHT = 300;

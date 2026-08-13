@@ -151,9 +151,15 @@ export class World {
 
   // ------------------------------------------------------------------ step
 
+  /** Advance only the cosmetic bits - used while a menu is up. */
+  tickVisuals(dt) {
+    this._updateParticles(dt);
+    this.shake = Math.max(0, this.shake - dt * 3.4);
+  }
+
   update(dt, input) {
     if (this.status !== 'playing') {
-      this._updateParticles(dt);
+      this.tickVisuals(dt);
       return;
     }
     this.time += dt;
