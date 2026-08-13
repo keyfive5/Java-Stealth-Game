@@ -2,11 +2,18 @@
 
 A top-down stealth game that runs in the browser. **[Play it here.](https://keyfive5.github.io/Java-Stealth-Game/)**
 
+[![tests](https://github.com/keyfive5/Java-Stealth-Game/actions/workflows/ci.yml/badge.svg)](https://github.com/keyfive5/Java-Stealth-Game/actions/workflows/ci.yml)
+
 Seven sectors. Guards with real cones of vision that get cut short by cover.
 Get seen and you have about a second to close the distance before the whole
 compound knows you are there.
 
+![The final sector: five patrol cones, the target's cone in red, a laser gate and the keycard that kills it](docs/hero.png)
+
 <sub>Move `WASD` / arrows &nbsp;·&nbsp; sneak `Shift` &nbsp;·&nbsp; takedown `E` / `Space` &nbsp;·&nbsp; restart `R` &nbsp;·&nbsp; pause `Esc` &nbsp;·&nbsp; gamepad and touch supported</sub>
+
+Every pixel above is drawn at runtime from code — there are no sprite sheets,
+no textures and no audio files anywhere in this repository.
 
 ---
 
@@ -87,7 +94,8 @@ Break the line and it decays; the guard drops to searching and comes to look.
 
 ## Everything is drawn in code
 
-There is not one image or audio file in this repository.
+The game loads no image and no audio file — the only picture in the repository
+is the screenshot at the top of this README.
 
 [`src/art.js`](src/art.js) bakes every sprite into an offscreen canvas at boot:
 the operatives are built from paths, the concrete and brick are value-noise
@@ -148,8 +156,18 @@ src/
 tools/
   extract-levels.py   rebuilds levels.js from original/
   simtest.mjs         headless simulation tests
+  shotserver.mjs      dev server that can save frames back to disk
 original/
   ZeeTheGame/         the 2019 Greenfoot project, untouched
+```
+
+## Deployment
+
+The site is served by GitHub Pages from the `gh-pages` branch, which is just a
+mirror of `main` — there is no build output to publish:
+
+```bash
+git push origin main:gh-pages
 ```
 
 ## Credits
