@@ -363,6 +363,35 @@ kbd {
 .credits { font-size: clamp(9px, 1vw, 11px); color: var(--ink-dim); line-height: 1.9; letter-spacing: .04em; }
 .credits a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-dk); }
 
+/* Landscape nudge. Portrait still plays - this just sits over it until the
+   phone is turned, and never appears on anything with a mouse. */
+#rotate { display: none; }
+
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  #rotate {
+    position: fixed; inset: 0; z-index: 20;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px;
+    background: rgba(4, 6, 10, .93);
+    backdrop-filter: blur(8px);
+    text-align: center; padding: 24px;
+  }
+  #rotate p {
+    margin: 0; font-size: 15px; letter-spacing: .12em; text-transform: uppercase;
+  }
+  #rotate small { color: var(--ink-dim); font-size: 11px; letter-spacing: .08em; }
+  .rotate-icon {
+    width: 46px; height: 72px;
+    border: 2px solid var(--accent); border-radius: 7px;
+    animation: tip 2.2s ease-in-out infinite;
+  }
+  @keyframes tip {
+    0%, 30% { transform: rotate(0deg); }
+    55%, 85% { transform: rotate(-90deg); }
+    100% { transform: rotate(0deg); }
+  }
+}
+
 .noscript {
   position: fixed; inset: 0; display: grid; place-items: center;
   color: var(--ink); font-family: var(--font); padding: 24px; text-align: center;
